@@ -1,0 +1,5 @@
+What is the capital of Australia?,Canberra
+How many days are in a week?,7
+What animal is known as man's best friend?,dog
+What colour is the sky?,blue
+How many continents are there?,7

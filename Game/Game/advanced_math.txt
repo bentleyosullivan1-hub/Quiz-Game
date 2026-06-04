@@ -1,0 +1,5 @@
+What is 15 x 12?,180
+What is 144 ÷ 12?,12
+What is 35 + 47?,82
+What is 100 - 37?,63
+What is 9 squared?,81

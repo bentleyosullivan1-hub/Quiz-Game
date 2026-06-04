@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Game - Web Emulator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Quiz Game</h1>
+            <div class="game-stats">
+                <span id="score">Score: 0/0</span>
+                <span id="category">Category: All</span>
+            </div>
+        </header>
+
+        <main>
+            <!-- Start Screen -->
+            <section id="startScreen" class="screen active">
+                <h2>Welcome to Quiz Game</h2>
+                <div class="category-selection">
+                    <h3>Select a Category:</h3>
+                    <button class="category-btn" data-category="all">All Questions</button>
+                    <button class="category-btn" data-category="simple_math">Simple Math</button>
+                    <button class="category-btn" data-category="advanced_math">Advanced Math</button>
+                    <button class="category-btn" data-category="simple_science">Simple Science</button>
+                    <button class="category-btn" data-category="english">English</button>
+                    <button class="category-btn" data-category="general_knowledge">General Knowledge</button>
+                </div>
+            </section>
+
+            <!-- Quiz Screen -->
+            <section id="quizScreen" class="screen">
+                <div class="question-container">
+                    <div class="question-info">
+                        <span id="questionNumber">Question 1/10</span>
+                        <span id="timer">Time: 0s</span>
+                    </div>
+                    <h2 id="question">Question text will appear here</h2>
+                </div>
+
+                <div class="answer-container">
+                    <input 
+                        type="text" 
+                        id="answerInput" 
+                        placeholder="Type your answer here..." 
+                        autocomplete="off"
+                    >
+                    <button id="submitBtn" class="submit-btn">Submit Answer</button>
+                </div>
+
+                <div id="feedback" class="feedback hidden"></div>
+
+                <div class="navigation">
+                    <button id="skipBtn" class="nav-btn secondary">Skip</button>
+                    <button id="quitBtn" class="nav-btn secondary">Quit Game</button>
+                </div>
+            </section>
+
+            <!-- Results Screen -->
+            <section id="resultsScreen" class="screen">
+                <h2>Quiz Complete!</h2>
+                <div class="results-container">
+                    <div class="score-circle">
+                        <span id="finalScore">0</span>
+                        <span class="score-label">Score</span>
+                    </div>
+                    <div class="results-details">
+                        <p id="scorePercentage">0% Correct</p>
+                        <p id="answeredCount">0 questions answered</p>
+                        <p id="skippedCount">0 questions skipped</p>
+                    </div>
+                </div>
+
+                <div class="review-section">
+                    <h3>Review Answers</h3>
+                    <div id="reviewList" class="review-list"></div>
+                </div>
+
+                <button id="restartBtn" class="submit-btn">Play Again</button>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 Quiz Game | Web-Based Emulator</p>
+        </footer>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>

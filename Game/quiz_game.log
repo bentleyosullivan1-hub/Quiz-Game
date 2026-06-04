@@ -1,0 +1,252 @@
+2026-05-26 13:45:44,155 - INFO - Quiz Game started
+2026-05-26 13:46:03,488 - INFO - Starting quiz for category: Advanced Math
+2026-05-26 13:46:03,489 - INFO - Loading questions from: advanced_math.txt
+2026-05-26 13:46:03,511 - INFO - Loaded 5 questions from advanced_math.txt
+2026-05-27 09:34:33,026 - INFO - Quiz Game started
+2026-05-27 09:34:36,084 - INFO - Starting quiz for category: Simple Math
+2026-05-27 09:34:36,085 - INFO - Loading questions from: simple_math.txt
+2026-05-27 09:34:36,105 - INFO - Loaded 5 questions from simple_math.txt
+2026-05-27 09:34:51,150 - INFO - Q1: User answered '13', correct answer is '13'
+2026-05-27 09:34:51,151 - INFO - Answer: Correct
+2026-05-27 09:34:52,392 - INFO - Q2: User answered '', correct answer is '7'
+2026-05-27 09:34:52,393 - INFO - Answer: Incorrect
+2026-05-27 09:34:52,580 - INFO - Q3: User answered '', correct answer is '12'
+2026-05-27 09:34:52,581 - INFO - Answer: Incorrect
+2026-05-27 09:34:52,723 - INFO - Q4: User answered '', correct answer is '4'
+2026-05-27 09:34:52,724 - INFO - Answer: Incorrect
+2026-05-27 09:34:52,857 - INFO - Q5: User answered '', correct answer is '17'
+2026-05-27 09:34:52,857 - INFO - Answer: Incorrect
+2026-05-27 09:34:52,859 - INFO - Final Score: 1/5
+2026-05-27 09:34:54,101 - INFO - Returning to main menu
+2026-06-02 17:09:38,810 - INFO - Quiz Game started
+2026-06-02 17:09:38,810 - INFO - Working directory: E:\Game
+2026-06-02 17:09:46,000 - INFO - Starting quiz for category: Simple Math
+2026-06-02 17:09:46,000 - INFO - Loading questions from: simple_math.txt
+2026-06-02 17:09:46,008 - INFO - Loaded 5 questions from simple_math.txt
+2026-06-02 17:09:55,800 - INFO - Q1: User answered '13', correct answer is '13'
+2026-06-02 17:09:55,800 - INFO - Answer: Correct
+2026-06-02 17:12:02,497 - INFO - Quiz Game started
+2026-06-02 17:12:02,498 - INFO - Working directory: E:\Game
+2026-06-02 17:12:03,892 - INFO - Starting quiz for category: Simple Math
+2026-06-02 17:12:03,892 - INFO - Loading questions from: simple_math.txt
+2026-06-02 17:12:03,900 - INFO - Loaded 34 questions from simple_math.txt
+2026-06-02 17:12:06,629 - INFO - Q1: User answered '2', correct answer is '2'
+2026-06-02 17:12:06,629 - INFO - Answer: Correct
+2026-06-02 17:12:08,699 - INFO - Q2: User answered '4', correct answer is '4'
+2026-06-02 17:12:08,699 - INFO - Answer: Correct
+2026-06-02 17:12:10,475 - INFO - Q3: User answered '6', correct answer is '6'
+2026-06-02 17:12:10,475 - INFO - Answer: Correct
+2026-06-02 17:12:12,148 - INFO - Q4: User answered '8', correct answer is '8'
+2026-06-02 17:12:12,149 - INFO - Answer: Correct
+2026-06-02 17:12:15,750 - INFO - Q5: User answered '10', correct answer is '10'
+2026-06-02 17:12:15,751 - INFO - Answer: Correct
+2026-06-02 17:12:18,042 - INFO - Q6: User answered '12', correct answer is '12'
+2026-06-02 17:12:18,042 - INFO - Answer: Correct
+2026-06-02 17:12:19,617 - INFO - Q7: User answered '14', correct answer is '14'
+2026-06-02 17:12:19,618 - INFO - Answer: Correct
+2026-06-02 17:15:28,916 - INFO - Quiz Game started
+2026-06-02 17:15:28,916 - INFO - Working directory: c:\Users\bosul7627\OneDrive - Christian Community Ministries\Desktop\Game
+2026-06-02 17:15:32,971 - INFO - Starting quiz for category: Simple Math
+2026-06-02 17:15:32,972 - INFO - Loading questions from: simple_math.txt
+2026-06-02 17:15:32,998 - INFO - Loaded 34 questions from simple_math.txt
+2026-06-02 17:28:42,297 - INFO - Quiz Game started
+2026-06-02 17:28:42,298 - INFO - Working directory: c:\Users\bosul7627\OneDrive - Christian Community Ministries\Desktop\Game
+2026-06-02 17:30:30,597 - INFO - Starting quiz for category: Simple Math
+2026-06-02 17:30:30,598 - INFO - Loading questions from: simple_math.txt
+2026-06-02 17:30:30,623 - INFO - Loaded 34 questions from simple_math.txt
+2026-06-02 17:33:44,271 - INFO - Q1: User answered '1', correct answer is '2'
+2026-06-02 17:33:44,271 - INFO - Answer: Incorrect
+2026-06-02 17:33:44,432 - INFO - Q2: User answered '', correct answer is '4'
+2026-06-02 17:33:44,433 - INFO - Answer: Incorrect
+2026-06-02 17:33:44,652 - INFO - Q3: User answered '', correct answer is '6'
+2026-06-02 17:33:44,653 - INFO - Answer: Incorrect
+2026-06-02 17:33:44,799 - INFO - Q4: User answered '', correct answer is '8'
+2026-06-02 17:33:44,800 - INFO - Answer: Incorrect
+2026-06-02 17:33:44,943 - INFO - Q5: User answered '', correct answer is '10'
+2026-06-02 17:33:44,943 - INFO - Answer: Incorrect
+2026-06-02 17:33:45,167 - INFO - Q6: User answered '', correct answer is '12'
+2026-06-02 17:33:45,168 - INFO - Answer: Incorrect
+2026-06-02 17:33:45,287 - INFO - Q7: User answered '', correct answer is '14'
+2026-06-02 17:33:45,288 - INFO - Answer: Incorrect
+2026-06-02 17:33:45,438 - INFO - Q8: User answered '', correct answer is '16'
+2026-06-02 17:33:45,439 - INFO - Answer: Incorrect
+2026-06-02 17:33:45,573 - INFO - Q9: User answered '', correct answer is '18'
+2026-06-02 17:33:45,574 - INFO - Answer: Incorrect
+2026-06-02 17:33:45,694 - INFO - Q10: User answered '', correct answer is '20'
+2026-06-02 17:33:45,696 - INFO - Answer: Incorrect
+2026-06-02 17:33:45,833 - INFO - Q11: User answered '', correct answer is '3'
+2026-06-02 17:33:45,833 - INFO - Answer: Incorrect
+2026-06-02 17:33:45,953 - INFO - Q12: User answered '', correct answer is '4'
+2026-06-02 17:33:45,954 - INFO - Answer: Incorrect
+2026-06-02 17:33:46,079 - INFO - Q13: User answered '', correct answer is '5'
+2026-06-02 17:33:46,080 - INFO - Answer: Incorrect
+2026-06-02 17:33:46,330 - INFO - Q14: User answered '', correct answer is '6'
+2026-06-02 17:33:46,332 - INFO - Answer: Incorrect
+2026-06-02 17:33:46,604 - INFO - Q15: User answered '', correct answer is '7'
+2026-06-02 17:33:46,605 - INFO - Answer: Incorrect
+2026-06-02 17:33:46,764 - INFO - Q16: User answered '', correct answer is '8'
+2026-06-02 17:33:46,765 - INFO - Answer: Incorrect
+2026-06-02 17:33:46,907 - INFO - Q17: User answered '', correct answer is '9'
+2026-06-02 17:33:46,908 - INFO - Answer: Incorrect
+2026-06-02 17:33:47,057 - INFO - Q18: User answered '', correct answer is '10'
+2026-06-02 17:33:47,058 - INFO - Answer: Incorrect
+2026-06-02 17:33:47,212 - INFO - Q19: User answered '', correct answer is '4'
+2026-06-02 17:33:47,213 - INFO - Answer: Incorrect
+2026-06-02 17:33:47,356 - INFO - Q20: User answered '', correct answer is '6'
+2026-06-02 17:33:47,357 - INFO - Answer: Incorrect
+2026-06-02 17:33:47,514 - INFO - Q21: User answered '', correct answer is '8'
+2026-06-02 17:33:47,515 - INFO - Answer: Incorrect
+2026-06-02 17:33:47,674 - INFO - Q22: User answered '', correct answer is '10'
+2026-06-02 17:33:47,675 - INFO - Answer: Incorrect
+2026-06-02 17:33:47,834 - INFO - Q23: User answered '', correct answer is '9'
+2026-06-02 17:33:47,834 - INFO - Answer: Incorrect
+2026-06-02 17:33:47,977 - INFO - Q24: User answered '', correct answer is '12'
+2026-06-02 17:33:47,978 - INFO - Answer: Incorrect
+2026-06-02 17:33:48,122 - INFO - Q25: User answered '', correct answer is '15'
+2026-06-02 17:33:48,123 - INFO - Answer: Incorrect
+2026-06-02 17:33:48,258 - INFO - Q26: User answered '', correct answer is '16'
+2026-06-02 17:33:48,259 - INFO - Answer: Incorrect
+2026-06-02 17:33:48,441 - INFO - Q27: User answered '', correct answer is '5'
+2026-06-02 17:33:48,442 - INFO - Answer: Incorrect
+2026-06-02 17:33:48,569 - INFO - Q28: User answered '', correct answer is '4'
+2026-06-02 17:33:48,569 - INFO - Answer: Incorrect
+2026-06-02 17:33:48,713 - INFO - Q29: User answered '', correct answer is '4'
+2026-06-02 17:33:48,714 - INFO - Answer: Incorrect
+2026-06-02 17:33:48,845 - INFO - Q30: User answered '', correct answer is '5'
+2026-06-02 17:33:48,846 - INFO - Answer: Incorrect
+2026-06-02 17:33:49,001 - INFO - Q31: User answered '', correct answer is '5'
+2026-06-02 17:33:49,002 - INFO - Answer: Incorrect
+2026-06-02 17:33:49,129 - INFO - Q32: User answered '', correct answer is '3'
+2026-06-02 17:33:49,129 - INFO - Answer: Incorrect
+2026-06-02 17:33:49,290 - INFO - Q33: User answered '', correct answer is '4'
+2026-06-02 17:33:49,291 - INFO - Answer: Incorrect
+2026-06-02 17:33:49,439 - INFO - Q34: User answered '', correct answer is '7'
+2026-06-02 17:33:49,440 - INFO - Answer: Incorrect
+2026-06-02 17:33:49,441 - INFO - Final Score: 0/34
+2026-06-03 00:21:47,081 - INFO - Quiz Game started
+2026-06-03 00:21:47,082 - INFO - Working directory: C:\Users\bosul7627\OneDrive - Christian Community Ministries\Desktop\Game
+2026-06-03 00:21:54,156 - INFO - Starting quiz for category: Simple Math
+2026-06-03 00:21:54,157 - INFO - Loading questions from: simple_math.txt
+2026-06-03 00:21:54,172 - INFO - Loaded 34 questions from simple_math.txt
+2026-06-03 00:21:57,740 - INFO - Q1: User answered '', correct answer is '2'
+2026-06-03 00:21:57,741 - INFO - Answer: Incorrect
+2026-06-03 00:21:57,933 - INFO - Q2: User answered '', correct answer is '4'
+2026-06-03 00:21:57,934 - INFO - Answer: Incorrect
+2026-06-03 00:21:58,308 - INFO - Q3: User answered '', correct answer is '6'
+2026-06-03 00:21:58,308 - INFO - Answer: Incorrect
+2026-06-03 00:21:58,472 - INFO - Q4: User answered '', correct answer is '8'
+2026-06-03 00:21:58,472 - INFO - Answer: Incorrect
+2026-06-03 00:21:58,698 - INFO - Q5: User answered '', correct answer is '10'
+2026-06-03 00:21:58,698 - INFO - Answer: Incorrect
+2026-06-03 00:21:59,076 - INFO - Q6: User answered '', correct answer is '12'
+2026-06-03 00:21:59,076 - INFO - Answer: Incorrect
+2026-06-03 00:21:59,363 - INFO - Q7: User answered '', correct answer is '14'
+2026-06-03 00:21:59,365 - INFO - Answer: Incorrect
+2026-06-03 00:21:59,642 - INFO - Q8: User answered '', correct answer is '16'
+2026-06-03 00:21:59,643 - INFO - Answer: Incorrect
+2026-06-03 00:21:59,795 - INFO - Q9: User answered '', correct answer is '18'
+2026-06-03 00:21:59,795 - INFO - Answer: Incorrect
+2026-06-03 00:21:59,942 - INFO - Q10: User answered '', correct answer is '20'
+2026-06-03 00:21:59,945 - INFO - Answer: Incorrect
+2026-06-03 00:22:00,063 - INFO - Q11: User answered '', correct answer is '3'
+2026-06-03 00:22:00,064 - INFO - Answer: Incorrect
+2026-06-03 00:22:00,223 - INFO - Q12: User answered '', correct answer is '4'
+2026-06-03 00:22:00,223 - INFO - Answer: Incorrect
+2026-06-03 00:22:00,478 - INFO - Q13: User answered '', correct answer is '5'
+2026-06-03 00:22:00,479 - INFO - Answer: Incorrect
+2026-06-03 00:22:00,641 - INFO - Q14: User answered '', correct answer is '6'
+2026-06-03 00:22:00,642 - INFO - Answer: Incorrect
+2026-06-03 00:22:00,892 - INFO - Q15: User answered '', correct answer is '7'
+2026-06-03 00:22:00,893 - INFO - Answer: Incorrect
+2026-06-03 00:22:01,020 - INFO - Q16: User answered '', correct answer is '8'
+2026-06-03 00:22:01,021 - INFO - Answer: Incorrect
+2026-06-03 00:22:01,226 - INFO - Q17: User answered '', correct answer is '9'
+2026-06-03 00:22:01,227 - INFO - Answer: Incorrect
+2026-06-03 00:22:01,354 - INFO - Q18: User answered '', correct answer is '10'
+2026-06-03 00:22:01,355 - INFO - Answer: Incorrect
+2026-06-03 00:22:01,479 - INFO - Q19: User answered '', correct answer is '4'
+2026-06-03 00:22:01,481 - INFO - Answer: Incorrect
+2026-06-03 00:22:01,607 - INFO - Q20: User answered '', correct answer is '6'
+2026-06-03 00:22:01,608 - INFO - Answer: Incorrect
+2026-06-03 00:22:01,734 - INFO - Q21: User answered '', correct answer is '8'
+2026-06-03 00:22:01,735 - INFO - Answer: Incorrect
+2026-06-03 00:22:01,870 - INFO - Q22: User answered '', correct answer is '10'
+2026-06-03 00:22:01,871 - INFO - Answer: Incorrect
+2026-06-03 00:22:02,005 - INFO - Q23: User answered '', correct answer is '9'
+2026-06-03 00:22:02,006 - INFO - Answer: Incorrect
+2026-06-03 00:22:02,132 - INFO - Q24: User answered '', correct answer is '12'
+2026-06-03 00:22:02,134 - INFO - Answer: Incorrect
+2026-06-03 00:22:02,261 - INFO - Q25: User answered '', correct answer is '15'
+2026-06-03 00:22:02,264 - INFO - Answer: Incorrect
+2026-06-03 00:22:02,385 - INFO - Q26: User answered '', correct answer is '16'
+2026-06-03 00:22:02,387 - INFO - Answer: Incorrect
+2026-06-03 00:22:02,510 - INFO - Q27: User answered '', correct answer is '5'
+2026-06-03 00:22:02,510 - INFO - Answer: Incorrect
+2026-06-03 00:22:02,641 - INFO - Q28: User answered '', correct answer is '4'
+2026-06-03 00:22:02,641 - INFO - Answer: Incorrect
+2026-06-03 00:22:02,768 - INFO - Q29: User answered '', correct answer is '4'
+2026-06-03 00:22:02,768 - INFO - Answer: Incorrect
+2026-06-03 00:22:02,893 - INFO - Q30: User answered '', correct answer is '5'
+2026-06-03 00:22:02,894 - INFO - Answer: Incorrect
+2026-06-03 00:22:03,021 - INFO - Q31: User answered '', correct answer is '5'
+2026-06-03 00:22:03,021 - INFO - Answer: Incorrect
+2026-06-03 00:22:03,132 - INFO - Q32: User answered '', correct answer is '3'
+2026-06-03 00:22:03,134 - INFO - Answer: Incorrect
+2026-06-03 00:22:03,259 - INFO - Q33: User answered '', correct answer is '4'
+2026-06-03 00:22:03,260 - INFO - Answer: Incorrect
+2026-06-03 00:22:03,387 - INFO - Q34: User answered '', correct answer is '7'
+2026-06-03 00:22:03,388 - INFO - Answer: Incorrect
+2026-06-03 00:22:03,389 - INFO - Final Score: 0/34
+2026-06-03 00:22:09,681 - INFO - Returning to main menu
+2026-06-03 08:52:20,352 - INFO - Quiz Game started
+2026-06-03 08:52:20,353 - INFO - Working directory: C:\Users\bosul7627\OneDrive - Christian Community Ministries\Desktop\Game
+2026-06-03 08:52:26,650 - INFO - Starting quiz for category: English
+2026-06-03 08:52:26,651 - INFO - Loading questions from: english.txt
+2026-06-03 08:52:26,683 - INFO - Loaded 5 questions from english.txt
+2026-06-03 08:52:31,397 - INFO - Q1: User answered 'cold', correct answer is 'cold'
+2026-06-03 08:52:31,399 - INFO - Answer: Correct
+2026-06-03 08:52:40,458 - INFO - Q2: User answered 'idk', correct answer is 'person place or thing'
+2026-06-03 08:52:40,460 - INFO - Answer: Incorrect
+2026-06-03 08:52:48,241 - INFO - Q3: User answered 'children', correct answer is 'children'
+2026-06-03 08:52:48,243 - INFO - Answer: Correct
+2026-06-03 08:54:38,706 - INFO - Quiz Game started
+2026-06-03 08:54:38,707 - INFO - Working directory: c:\Users\bosul7627\OneDrive - Christian Community Ministries\Desktop\Game
+2026-06-03 08:54:39,863 - INFO - Starting quiz for category: Simple Math
+2026-06-03 08:54:39,864 - INFO - Loading questions from: simple_math.txt
+2026-06-03 08:54:39,887 - INFO - Loaded 34 questions from simple_math.txt
+2026-06-03 08:54:41,862 - INFO - Q1: User selected '2', correct answer is '2'
+2026-06-03 08:54:41,863 - INFO - Answer: Correct
+2026-06-03 08:54:50,913 - INFO - Q2: User selected '4', correct answer is '4'
+2026-06-03 08:54:50,916 - INFO - Answer: Correct
+2026-06-03 08:54:56,176 - INFO - Quiz Game started
+2026-06-03 08:54:56,177 - INFO - Working directory: c:\Users\bosul7627\OneDrive - Christian Community Ministries\Desktop\Game
+2026-06-03 08:54:57,342 - INFO - Starting quiz for category: Simple Science
+2026-06-03 08:54:57,343 - INFO - Loading questions from: simple_science.txt
+2026-06-03 08:54:57,371 - INFO - Loaded 5 questions from simple_science.txt
+2026-06-03 08:55:03,773 - INFO - Q1: User selected 'oxygen', correct answer is 'Earth'
+2026-06-03 08:55:03,775 - INFO - Answer: Incorrect
+2026-06-03 08:55:19,495 - INFO - Q2: User selected 'Earth', correct answer is 'sunlight'
+2026-06-03 08:55:19,498 - INFO - Answer: Incorrect
+2026-06-03 08:55:52,190 - INFO - Q3: User selected 'sunlight', correct answer is 'oxygen'
+2026-06-03 08:55:52,191 - INFO - Answer: Incorrect
+2026-06-03 08:55:58,676 - INFO - Q4: User selected 'gravity', correct answer is 'water'
+2026-06-03 08:55:58,678 - INFO - Answer: Incorrect
+2026-06-03 08:56:04,535 - INFO - Q5: User selected 'water', correct answer is 'gravity'
+2026-06-03 08:56:04,536 - INFO - Answer: Incorrect
+2026-06-03 08:56:06,547 - INFO - Final Score: 0/5
+2026-06-03 08:56:09,152 - INFO - Returning to main menu
+2026-06-03 08:56:11,030 - INFO - Starting quiz for category: General Knowledge
+2026-06-03 08:56:11,030 - INFO - Loading questions from: general_knowledge.txt
+2026-06-03 08:56:11,062 - INFO - Loaded 5 questions from general_knowledge.txt
+2026-06-03 08:56:14,199 - INFO - Q1: User selected 'blue', correct answer is 'Canberra'
+2026-06-03 08:56:14,201 - INFO - Answer: Incorrect
+2026-06-03 08:56:19,637 - INFO - Q2: User selected 'dog', correct answer is '7'
+2026-06-03 08:56:19,638 - INFO - Answer: Incorrect
+2026-06-03 08:56:26,073 - INFO - Q3: User selected 'Canberra', correct answer is 'dog'
+2026-06-03 08:56:26,074 - INFO - Answer: Incorrect
+2026-06-03 08:56:53,165 - INFO - Q4: User selected '7', correct answer is 'blue'
+2026-06-03 08:56:53,168 - INFO - Answer: Incorrect
+2026-06-03 09:16:25,257 - INFO - Quiz Game started
+2026-06-03 09:16:25,258 - INFO - Working directory: C:\Users\bosul7627\OneDrive - Christian Community Ministries\Desktop\Game
+2026-06-04 09:52:20,986 - INFO - Quiz Game started
+2026-06-04 09:52:20,987 - INFO - Working directory: C:\Users\bosul7627\OneDrive - Christian Community Ministries\Desktop\Game

@@ -1,0 +1,22 @@
+## question,answer ##,
+Who is gay,Torsen
+What is 6 + 7?,13
+What is 12 + 5?,17
+What is 25 + 14?,39
+What is 9 + 8?,17
+What is 30 + 20?,50
+What is 15 - 7?,8
+What is 22 - 9?,13
+What is 40 - 18?,22
+What is 13 - 6?,7
+What is 50 - 25?,25
+What is 3 x 4?,12
+What is 6 x 5?,30
+What is 7 x 2?,14
+What is 9 x 3?,27
+What is 4 x 8?,32
+What is 20 ÷ 5?,4
+What is 18 ÷ 3?,6
+What is 12 ÷ 4?,3
+What is 30 ÷ 6?,5
+What is 16 ÷ 2?,8

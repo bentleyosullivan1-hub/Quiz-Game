@@ -1,0 +1,5 @@
+What is the opposite of 'hot'?,cold
+What is a noun?,person place or thing
+What is the plural of 'child'?,children
+What is a synonym for 'happy'?,joyful
+What is the past tense of 'run'?,ran

@@ -1,0 +1,5 @@
+What planet do we live on?,Earth
+What do plants need to grow?,sunlight
+What gas do humans breathe in?,oxygen
+What is H2O?,water
+What force pulls us down?,gravity
