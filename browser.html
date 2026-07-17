@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Helix Browser</title>
+  <link rel="icon" type="image/png" href="https://iili.io/CaKn95u.png" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <style>
+    :root {
+      --accent: #8b5cf6;
+      --bg: #07070f;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg);
+      color: #fff;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      position: relative;
+      transition: background 0.25s ease;
+    }
+
+    #particles {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.9;
+    }
+
+    .nav-topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      background: rgba(7, 7, 15, 0.55);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.18);
+      padding: 0.6rem 0;
+    }
+
+    .nav-inside {
+      width: 100%;
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      padding: 0 3rem;
+    }
+
+    .nav-title {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      text-decoration: none;
+      color: #fff;
+      text-shadow: 0 0 8px rgba(139, 92, 246, 0.6);
+    }
+
+    .nav-title img {
+      height: 40px;
+    }
+
+    .title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #f8fafc;
+      text-shadow: 0 0 8px rgba(139, 92, 246, 0.6);
+    }
+
+    .pages {
+      list-style: none;
+      display: flex;
+      gap: 0.5rem;
+      margin-left: auto;
+      flex-wrap: wrap;
+    }
+
+    .pages a {
+      position: relative;
+      display: flex;
+      align-items: center;
+      color: rgba(255, 255, 255, 0.72);
+      text-decoration: none;
+      padding: 0.8rem 1rem;
+      border-radius: 999px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      transition: all 0.25s ease;
+      overflow: hidden;
+    }
+
+    .pages a::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: linear-gradient(135deg, rgba(139, 92, 246, .24), rgba(96, 165, 250, .16));
+      box-shadow: 0 0 18px rgba(139, 92, 246, .25);
+      opacity: 0;
+      transform: scale(0.96);
+      transition: all .25s ease;
+      pointer-events: none;
+    }
+
+    .pages a.active,
+    .pages a:hover {
+      color: #fff;
+      text-shadow: 0 0 10px rgba(255,255,255,.3);
+    }
+
+    .pages a.active::before,
+    .pages a:hover::before {
+      opacity: 1;
+      transform: scale(1);
+      animation: navGlowPulse .9s ease-in-out infinite alternate;
+    }
+
+    @keyframes navGlowPulse {
+      from {
+        box-shadow: 0 0 10px rgba(139, 92, 246, .18), inset 0 0 0 1px rgba(255,255,255,.08);
+      }
+      to {
+        box-shadow: 0 0 22px rgba(139, 92, 246, .42), inset 0 0 0 1px rgba(255,255,255,.14);
+      }
+    }
+
+    .pages a i:not(.fa-caret-down) {
+      margin-right: 10px;
+    }
+
+    .browser-shell {
+      position: relative;
+      z-index: 1;
+      height: calc(100vh - 84px);
+      margin-top: 84px;
+      padding: 14px 16px 16px;
+    }
+
+    .browser-frame-wrap {
+      height: 100%;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background: #fff;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="particles"></canvas>
+  <nav class="nav-topbar" id="navTopbar">
+    <div class="nav-inside">
+      <a href="index.html" class="nav-title">
+        <img src="https://iili.io/CaKn95u.png" alt="Helix Network Logo" />
+        <span class="title">Helix Network</span>
+      </a>
+      <ul class="pages">
+        <li><a href="index.html"><i class="fa-solid fa-house fa-lg"></i>Home</a></li>
+        <li><a href="games.html"><i class="fa-solid fa-gamepad fa-lg"></i>Games</a></li>
+        <li><a href="browser.html" class="active"><i class="fa-solid fa-globe fa-lg"></i>Browser</a></li>
+        <li><a href="settings.html"><i class="fa-solid fa-cog fa-lg"></i>Settings</a></li>
+        <li><a href="credits.html"><i class="fa-solid fa-star fa-lg"></i>Credits</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="browser-shell">
+    <div class="browser-frame-wrap">
+      <iframe id="browserFrame" src="https://stroberi-school-science.bsfa.info/" title="Browser" sandbox="allow-scripts allow-forms allow-same-origin"></iframe>
+    </div>
+  </div>
+
+  <script>
+    const browserFrame = document.getElementById('browserFrame');
+    const canvas = document.getElementById('particles');
+    const ctx = canvas ? canvas.getContext('2d') : null;
+    const defaultUrl = 'https://stroberi-school-science.bsfa.info/';
+    const storageKey = 'helixBrowserSettings';
+    let lockTimer = null;
+
+    function getSettings() {
+      try {
+        return JSON.parse(localStorage.getItem(storageKey) || '{}');
+      } catch (error) {
+        return {};
+      }
+    }
+
+    function setFavicon(preset) {
+      const faviconLink = document.querySelector("link[rel='icon']");
+      if (!faviconLink) return;
+
+      const favicons = {
+        default: 'https://iili.io/CaKn95u.png',
+        wikipedia: 'https://www.wikipedia.org/static/apple-touch-icon.png',
+        youtube: 'https://s.ytimg.com/yts/img/favicon_144-vflWmzoXw.png',
+        custom: 'https://iili.io/CaKn95u.png'
+      };
+
+      faviconLink.href = favicons[preset] || favicons.default;
+    }
+
+    function applyBrowserSettings() {
+      const settings = getSettings();
+      const topbar = document.querySelector('.nav-topbar');
+      const titleEl = document.querySelector('.nav-title .title');
+      const accent = settings.accentColor || '#8b5cf6';
+      const bg = settings.bgColor || '#07070f';
+      const preset = settings.themePreset || 'default';
+      const cloakTitle = settings.cloakTitle || 'Helix Network';
+
+      document.documentElement.style.setProperty('--accent', accent);
+      document.documentElement.style.setProperty('--bg', bg);
+      document.body.style.background = `linear-gradient(135deg, ${bg}, #0f172a)`;
+
+      if (topbar) {
+        topbar.style.borderBottom = `2px solid ${accent}33`;
+      }
+      document.title = `${cloakTitle} • Helix Browser`;
+      setFavicon(preset);
+
+      if (settings.adSafeMode || settings.behaviorMode === 'safe') {
+        browserFrame.src = 'data:text/html;charset=utf-8,' + encodeURIComponent(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>Ad-safe Mode</title><style>body{font-family:system-ui;background:#111827;color:#fff;display:grid;place-items:center;height:100vh;margin:0;}div{padding:24px;border-radius:16px;background:#1f2937;border:1px solid #374151;}</style></head><body><div>Ad-safe mode is on. The browser is showing a cleaner page.</div></body></html>`);
+        return;
+      }
+
+      if (settings.behaviorMode === 'redirect') {
+        if (lockTimer) clearInterval(lockTimer);
+        return;
+      }
+
+      if (lockTimer) clearInterval(lockTimer);
+      browserFrame.src = defaultUrl;
+      lockTimer = setInterval(() => {
+        if (!browserFrame || !browserFrame.src) return;
+        if (browserFrame.getAttribute('src') !== defaultUrl) {
+          browserFrame.src = defaultUrl;
+        }
+      }, 1500);
+    }
+
+    function resizeCanvas() {
+      if (!canvas || !ctx) return;
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    function startParticles() {
+      if (!canvas || !ctx) return;
+      resizeCanvas();
+      const particles = [];
+      const particleCount = 90;
+      const connectionDistance = 140;
+
+      for (let i = 0; i < particleCount; i++) {
+        particles.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          vx: (Math.random() - 0.5) * 0.8,
+          vy: (Math.random() - 0.5) * 0.8,
+          radius: Math.random() * 1.8 + 0.8
+        });
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+          if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(255,255,255,0.7)';
+          ctx.fill();
+
+          for (let j = i + 1; j < particles.length; j++) {
+            const q = particles[j];
+            const dx = p.x - q.x;
+            const dy = p.y - q.y;
+            const distance = Math.sqrt(dx * dx + dy * dy);
+            if (distance < connectionDistance) {
+              ctx.beginPath();
+              const opacity = 1 - distance / connectionDistance;
+              ctx.strokeStyle = `rgba(255,255,255,${opacity * 0.3})`;
+              ctx.lineWidth = 0.7;
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(q.x, q.y);
+              ctx.stroke();
+            }
+          }
+        }
+        requestAnimationFrame(draw);
+      }
+
+      draw();
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+    window.addEventListener('DOMContentLoaded', () => {
+      startParticles();
+      applyBrowserSettings();
+    });
+    window.addEventListener('storage', applyBrowserSettings);
+    window.addEventListener('pageshow', applyBrowserSettings);
+  </script>
+</body>
+</html>

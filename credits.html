@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Helix Credits</title>
+  <link rel="icon" type="image/png" href="https://iili.io/CaKn95u.png" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #07070f, #0f172a);
+      color: #fff;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .nav-topbar { position: sticky; top: 0; z-index: 100; display:flex; align-items:center; background: rgba(7,7,15,.55); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid rgba(255,255,255,.08); box-shadow: 0 8px 30px rgba(0,0,0,.18); padding: 0.6rem 0; }
+    .nav-inside { width:100%; max-width:1400px; margin:0 auto; display:flex; align-items:center; padding:0 3rem; }
+    .nav-title { display:flex; align-items:center; gap:1rem; text-decoration:none; color:#fff; }
+    .nav-title img { height:40px; }
+    .title { font-size:1.5rem; font-weight:700; }
+    .pages { list-style:none; display:flex; gap:.5rem; margin-left:auto; flex-wrap:wrap; }
+    .pages a { position: relative; display:flex; align-items:center; color:rgba(255,255,255,.72); text-decoration:none; padding:.8rem 1rem; border-radius:999px; font-weight:600; transition: all .25s ease; overflow: hidden; }
+    .pages a::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(135deg, rgba(139,92,246,.24), rgba(96,165,250,.16)); box-shadow: 0 0 18px rgba(139,92,246,.25); opacity: 0; transform: scale(0.96); transition: all .25s ease; pointer-events: none; }
+    .pages a.active, .pages a:hover { color:#fff; text-shadow: 0 0 10px rgba(255,255,255,.3); }
+    .pages a.active::before, .pages a:hover::before { opacity: 1; transform: scale(1); animation: navGlowPulse .9s ease-in-out infinite alternate; }
+    .pages a i { margin-right:10px; }
+
+    @keyframes navGlowPulse {
+      from {
+        box-shadow: 0 0 10px rgba(139, 92, 246, .18), inset 0 0 0 1px rgba(255,255,255,.08);
+      }
+      to {
+        box-shadow: 0 0 22px rgba(139, 92, 246, .42), inset 0 0 0 1px rgba(255,255,255,.14);
+      }
+    }
+
+    .page {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 40px 24px 80px;
+    }
+
+    .hero-card {
+      background: linear-gradient(135deg, rgba(139,92,246,.2), rgba(255,255,255,.06));
+      border: 1px solid rgba(255,255,255,.14);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: 0 16px 40px rgba(0,0,0,.22);
+      margin-bottom: 24px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.24em;
+      font-size: 0.75rem;
+      color: #8dd3ff;
+      font-weight: 700;
+    }
+
+    .hero-card h1 { margin-bottom: 10px; font-size: 2rem; }
+    .hero-card p { color: rgba(255,255,255,.75); line-height: 1.6; }
+
+    .section-block {
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 22px;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.16);
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .section-head h2 {
+      font-size: 1.1rem;
+      color: #f8fafc;
+    }
+
+    .section-head span {
+      color: rgba(255,255,255,.58);
+      font-size: 0.9rem;
+    }
+
+    .person-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .person-card {
+      position: relative;
+      overflow: hidden;
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.11);
+      border-radius: 18px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-height: 150px;
+    }
+
+    .person-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,.06), transparent);
+      pointer-events: none;
+    }
+
+    .person-card.featured {
+      border-color: rgba(139,92,246,.4);
+      box-shadow: 0 0 0 1px rgba(255,255,255,.04), 0 0 30px rgba(139,92,246,.24);
+      transform: translateY(-2px);
+    }
+
+    .person-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .avatar {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(139,92,246,.25), rgba(96,165,250,.25));
+      color: #fff;
+      font-size: 1.05rem;
+      border: 1px solid rgba(255,255,255,.16);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.14);
+    }
+
+    .person-info h3 {
+      font-size: 1rem;
+      margin-bottom: 3px;
+    }
+
+    .person-card.featured .person-info h3 {
+      color: #fff;
+      text-shadow: 0 0 10px rgba(255,255,255,0.7), 0 0 20px rgba(139,92,246,0.65);
+    }
+
+    .person-info .role {
+      font-size: 0.85rem;
+      color: #8dd3ff;
+      font-weight: 600;
+    }
+
+    .person-card p {
+      color: rgba(255,255,255,.72);
+      line-height: 1.55;
+      font-size: 0.95rem;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.08);
+      color: #d8f3ff;
+      font-size: 0.8rem;
+      width: fit-content;
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav-topbar">
+    <div class="nav-inside">
+      <a href="index.html" class="nav-title">
+        <img src="https://iili.io/CaKn95u.png" alt="Helix Network Logo" />
+        <span class="title">Helix Network</span>
+      </a>
+      <ul class="pages">
+        <li><a href="index.html"><i class="fa-solid fa-house fa-lg"></i>Home</a></li>
+        <li><a href="games.html"><i class="fa-solid fa-gamepad fa-lg"></i>Games</a></li>
+        <li><a href="browser.html"><i class="fa-solid fa-globe fa-lg"></i>Browser</a></li>
+        <li><a href="settings.html"><i class="fa-solid fa-cog fa-lg"></i>Settings</a></li>
+        <li><a href="credits.html" class="active"><i class="fa-solid fa-star fa-lg"></i>Credits</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="page">
+    <div class="hero-card">
+      <div class="eyebrow">Helix Credits</div>
+      <h1>Meet the people behind the experience</h1>
+      <p>This space is organized by role so each person has their own place, with a clear spotlight on the main contributors.</p>
+    </div>
+
+    <div class="section-block">
+      <div class="section-head">
+        <h2>Leadership</h2>
+        <span>Core vision and direction</span>
+      </div>
+      <div class="person-grid">
+        <article class="person-card featured">
+          <div class="person-top">
+            <div class="avatar"><i class="fa-solid fa-crown"></i></div>
+            <div class="person-info">
+              <h3>Owner</h3>
+              <div class="role">Founder & Vision Lead</div>
+            </div>
+          </div>
+          <p>Guides the overall direction of Helix and keeps the community experience centered and purposeful.</p>
+          <span class="pill"><i class="fa-solid fa-star"></i> Main spotlight</span>
+        </article>
+
+        <article class="person-card">
+          <div class="person-top">
+            <div class="avatar"><i class="fa-solid fa-user-shield"></i></div>
+            <div class="person-info">
+              <h3>Co-Owner</h3>
+              <div class="role">Operations & Support</div>
+            </div>
+          </div>
+          <p>Helps shape the project’s direction and supports the team behind the scenes.</p>
+        </article>
+
+        <article class="person-card">
+          <div class="person-top">
+            <div class="avatar"><i class="fa-solid fa-handshake"></i></div>
+            <div class="person-info">
+              <h3>Partners</h3>
+              <div class="role">Collaborators & Allies</div>
+            </div>
+          </div>
+          <p>Trusted partners who help expand the reach and quality of the Helix network.</p>
+        </article>
+      </div>
+    </div>
+
+    <div class="section-block">
+      <div class="section-head">
+        <h2>Development</h2>
+        <span>Building and shaping the platform</span>
+      </div>
+      <div class="person-grid">
+        <article class="person-card featured">
+          <div class="person-top">
+            <div class="avatar"><i class="fa-solid fa-code"></i></div>
+            <div class="person-info">
+              <h3>BBOYX</h3>
+              <div class="role">Lead Developer</div>
+            </div>
+          </div>
+          <p>Created this experience, Created the unblocked games section, Browser section, Settings, and this credits page.</p>
+          <span class="pill"><i class="fa-solid fa-bolt"></i> Hardest Worker</span>
+        </article>
+
+        <article class="person-card">
+          <div class="person-top">
+            <div class="avatar"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+            <div class="person-info">
+              <h3>Support Developer</h3>
+              <div class="role">Systems & Fixes</div>
+            </div>
+          </div>
+          <p>Assists with improvements, polish, and keeping the experience reliable day to day.</p>
+        </article>
+      </div>
+    </div>
+
+    <div class="section-block">
+      <div class="section-head">
+        <h2>Community & Contributors</h2>
+        <span>Friends, helpers, and creative support</span>
+      </div>
+      <div class="person-grid">
+        <article class="person-card">
+          <div class="person-top">
+            <div class="avatar"><i class="fa-solid fa-user-group"></i></div>
+            <div class="person-info">
+              <h3>....</h3>
+              <div class="role">Community Contributor</div>
+            </div>
+          </div>
+          <p>Supports the community and adds energy through collaboration and shared ideas.</p>
+        </article>
+
+        <article class="person-card">
+          <div class="person-top">
+            <div class="avatar"><i class="fa-solid fa-palette"></i></div>
+            <div class="person-info">
+              <h3>Designer</h3>
+              <div class="role">Visual Styling</div>
+            </div>
+          </div>
+          <p>Helps shape the visual identity and overall feel of the experience.</p>
+        </article>
+
+        <article class="person-card">
+          <div class="person-top">
+            <div class="avatar"><i class="fa-solid fa-people-group"></i></div>
+            <div class="person-info">
+              <h3>Team Members</h3>
+              <div class="role">Helpers & Volunteers</div>
+            </div>
+          </div>
+          <p>Every extra hand adds value, from support to testing to community presence.</p>
+        </article>
+      </div>
+    </div>
+  </div>
+  <script>
+    const helixSettingsStorageKey = 'helixBrowserSettings';
+
+    function getSiteSettings() {
+      try {
+        return JSON.parse(localStorage.getItem(helixSettingsStorageKey) || '{}');
+      } catch (error) {
+        return {};
+      }
+    }
+
+    function applySiteSettings() {
+      const settings = getSiteSettings();
+      const accent = settings.accentColor || '#8b5cf6';
+      const bg = settings.bgColor || '#07070f';
+      const cloakTitle = settings.cloakTitle || 'Helix Network';
+      const preset = settings.themePreset || 'default';
+
+      document.documentElement.style.setProperty('--accent', accent);
+      document.documentElement.style.setProperty('--bg', bg);
+      document.documentElement.style.setProperty('--primary', accent);
+      document.body.style.background = `linear-gradient(135deg, ${bg}, #0f172a)`;
+
+      const topbar = document.querySelector('.nav-topbar');
+      if (topbar) {
+        topbar.style.borderBottom = `2px solid ${accent}33`;
+      }
+
+      const faviconLink = document.querySelector("link[rel='icon']");
+      if (faviconLink) {
+        const favicons = {
+          default: 'https://iili.io/CaKn95u.png',
+          wikipedia: 'https://www.wikipedia.org/static/apple-touch-icon.png',
+          youtube: 'https://s.ytimg.com/yts/img/favicon_144-vflWmzoXw.png',
+          custom: 'https://iili.io/CaKn95u.png'
+        };
+        faviconLink.href = favicons[preset] || favicons.default;
+      }
+
+      document.title = `${cloakTitle} • Helix Credits`;
+    }
+
+    applySiteSettings();
+    window.addEventListener('storage', applySiteSettings);
+    window.addEventListener('pageshow', applySiteSettings);
+  </script>
+</body>
+</html>

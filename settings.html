@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Helix Settings</title>
+  <link rel="icon" type="image/png" href="https://iili.io/CaKn95u.png" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <style>
+    :root {
+      --accent: #8b5cf6;
+      --bg: #07070f;
+      --surface: rgba(255,255,255,.06);
+      --surface-strong: rgba(255,255,255,.1);
+      --border: rgba(255,255,255,.12);
+      --text: #f8fafc;
+      --muted: rgba(255,255,255,.72);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      color: #fff;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: linear-gradient(135deg, var(--bg), #0f172a);
+      transition: background 0.25s ease;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at top left, rgba(139, 92, 246, 0.2), transparent 28%), radial-gradient(circle at bottom right, rgba(96, 165, 250, 0.16), transparent 30%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    #particles {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.95;
+    }
+
+    .nav-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      background: rgba(7, 7, 15, 0.55);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 8px 30px rgba(0,0,0,.18);
+      padding: 0.6rem 0;
+    }
+
+    .nav-inside {
+      width: 100%;
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      padding: 0 3rem;
+    }
+
+    .nav-title { display:flex; align-items:center; gap:1rem; text-decoration:none; color:#fff; }
+    .nav-title img { height: 40px; }
+    .title { font-size:1.5rem; font-weight:700; }
+    .pages { list-style:none; display:flex; gap:.5rem; margin-left:auto; flex-wrap:wrap; }
+    .pages a {
+      position: relative;
+      display:flex;
+      align-items:center;
+      color:rgba(255,255,255,.72);
+      text-decoration:none;
+      padding:.8rem 1rem;
+      border-radius:999px;
+      font-weight:600;
+      transition: all .25s ease;
+      overflow: hidden;
+    }
+    .pages a::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: linear-gradient(135deg, rgba(139,92,246,.24), rgba(96,165,250,.16));
+      box-shadow: 0 0 18px rgba(139,92,246,.25);
+      opacity: 0;
+      transform: scale(0.96);
+      transition: all .25s ease;
+      pointer-events: none;
+    }
+    .pages a.active, .pages a:hover { color:#fff; text-shadow: 0 0 10px rgba(255,255,255,.3); }
+    .pages a.active::before, .pages a:hover::before {
+      opacity: 1;
+      transform: scale(1);
+      animation: navGlowPulse .9s ease-in-out infinite alternate;
+    }
+    .pages a i { margin-right:10px; }
+
+    @keyframes navGlowPulse {
+      from {
+        box-shadow: 0 0 10px rgba(139, 92, 246, .18), inset 0 0 0 1px rgba(255,255,255,.08);
+      }
+      to {
+        box-shadow: 0 0 22px rgba(139, 92, 246, .42), inset 0 0 0 1px rgba(255,255,255,.14);
+      }
+    }
+
+    .page {
+      position: relative;
+      z-index: 1;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 32px 24px 60px;
+    }
+
+    .settings-shell { display:grid; gap:18px; }
+
+    .hero-card {
+      background: linear-gradient(135deg, rgba(255,255,255,.12), rgba(255,255,255,.06));
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: 0 14px 40px rgba(0,0,0,.22);
+      display:flex;
+      justify-content:space-between;
+      gap:16px;
+      flex-wrap:wrap;
+      align-items:center;
+    }
+
+    .eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 0.28em;
+      font-size: 0.75rem;
+      color: #8dd3ff;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    h1, h2 { margin-bottom: 8px; }
+    p { color: var(--muted); line-height: 1.55; }
+
+    .hero-actions { display:flex; gap:10px; flex-wrap:wrap; }
+
+    .pill-row { display:flex; gap:10px; flex-wrap:wrap; }
+
+    .status-pill {
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:8px 12px;
+      border-radius:999px;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.12);
+      color: #d8f3ff;
+      font-size: 0.9rem;
+    }
+
+    .tab-bar {
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+
+    .tab-btn {
+      flex: 1 1 180px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+      padding:12px 14px;
+      border-radius:14px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.05);
+      color: var(--text);
+      cursor:pointer;
+      font-weight:700;
+      transition: 0.2s ease;
+    }
+
+    .tab-btn:hover, .tab-btn.active {
+      background: rgba(139,92,246,.16);
+      border-color: rgba(139,92,246,.35);
+      transform: translateY(-1px);
+    }
+
+    .panel { display:none; }
+    .panel.active { display:grid; gap:16px; }
+
+    .section-card, .preview-card {
+      background: rgba(255,255,255,.06);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.2);
+    }
+
+    .section-head {
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-start;
+      gap:12px;
+      margin-bottom:14px;
+    }
+
+    .section-head h2 { margin:0; }
+
+    .preset-grid {
+      display:grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .preset-btn {
+      display:flex;
+      flex-direction:column;
+      align-items:flex-start;
+      gap:6px;
+      padding:14px;
+      border-radius:16px;
+      border:1px solid rgba(255,255,255,.12);
+      background:rgba(255,255,255,.05);
+      color:var(--text);
+      cursor:pointer;
+      text-align:left;
+      transition: 0.2s ease;
+    }
+
+    .preset-btn:hover, .preset-btn.active {
+      background: rgba(139,92,246,.16);
+      border-color: rgba(139,92,246,.35);
+      transform: translateY(-1px);
+    }
+
+    .preset-icon {
+      width: 40px;
+      height: 40px;
+      display:grid;
+      place-items:center;
+      border-radius:12px;
+      background: rgba(255,255,255,.12);
+      font-size: 1rem;
+    }
+
+    .preset-title { font-weight:700; }
+    .preset-desc { color: var(--muted); font-size: 0.9rem; }
+
+    .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+    .option { display:flex; flex-direction:column; gap:8px; }
+    label { font-weight:600; color: #eff6ff; }
+    select, input[type="text"], input[type="color"] {
+      width:100%;
+      padding:10px 12px;
+      border-radius:12px;
+      border:1px solid rgba(255,255,255,.12);
+      background:rgba(255,255,255,.06);
+      color:#fff;
+      outline:none;
+    }
+
+    select:focus, input[type="text"]:focus, input[type="color"]:focus {
+      border-color: rgba(139,92,246,.45);
+      box-shadow: 0 0 0 2px rgba(139,92,246,.18);
+    }
+
+    button {
+      padding: 10px 14px; border:none; border-radius:12px; cursor:pointer; color:#fff; background:linear-gradient(135deg, var(--accent), #60a5fa); font-weight:700;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    button:hover { transform: translateY(-1px); opacity: 0.95; }
+
+    .row { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+    .link-list { display:flex; flex-wrap:wrap; gap:10px; }
+    .link-list a {
+      color:#8dd3ff;
+      text-decoration:none;
+      padding:8px 12px;
+      border-radius:999px;
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.12);
+    }
+    .pill {
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:8px 10px;
+      border-radius:999px;
+      background:rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.12);
+      font-size:.9rem;
+    }
+
+    .preview-card {
+      display:grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap:16px;
+      align-items:center;
+    }
+
+    .preview-window {
+      border-radius: 20px;
+      padding: 16px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: linear-gradient(135deg, rgba(255,255,255,.08), rgba(255,255,255,.04));
+      min-height: 220px;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.06);
+    }
+
+    .preview-topbar {
+      display:flex;
+      align-items:center;
+      gap:10px;
+      margin-bottom: 12px;
+    }
+
+    .preview-logo {
+      width: 38px;
+      height: 38px;
+      display:grid;
+      place-items:center;
+      border-radius: 12px;
+      background: rgba(255,255,255,.16);
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .preview-title { font-weight: 800; color: var(--text); }
+    .preview-sub { color: rgba(255,255,255,.68); font-size: .85rem; }
+
+    .preview-browser {
+      border-radius: 14px;
+      padding: 12px;
+      background: rgba(15,23,42,.35);
+      border: 1px solid rgba(255,255,255,.1);
+      color: #d8f3ff;
+      min-height: 110px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-weight: 600;
+      text-align:center;
+    }
+
+    .preview-meta { display:flex; flex-wrap:wrap; gap:8px; }
+    .preview-chip {
+      display:inline-flex;
+      align-items:center;
+      padding:8px 10px;
+      border-radius:999px;
+      background: rgba(255,255,255,.08);
+      font-size: .9rem;
+      color: #d8f3ff;
+    }
+
+    .status { color: #d8f3ff; font-size: 0.95rem; min-height: 1.2em; }
+
+    .save-transition {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      display: grid;
+      place-items: center;
+      background: rgba(2, 6, 23, 0.95);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .save-transition.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .save-transition::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(139, 92, 246, 0.2), transparent 60%);
+      transform: scale(0.9);
+      transition: transform 0.7s ease;
+    }
+
+    .save-transition.active::before {
+      transform: scale(1.2);
+    }
+
+    .save-transition-title {
+      position: relative;
+      z-index: 1;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      text-align: center;
+      opacity: 0;
+      transform: translateY(16px) scale(0.96);
+      transition: all 0.45s ease 0.1s;
+      text-shadow: 0 0 22px rgba(139, 92, 246, 0.45);
+    }
+
+    .save-transition.active .save-transition-title {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    @media (max-width: 860px) {
+      .preview-card { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="save-transition" id="saveTransition" aria-hidden="true">
+    <div class="save-transition-title" id="saveTransitionTitle"></div>
+  </div>
+  <canvas id="particles"></canvas>
+  <nav class="nav-topbar">
+    <div class="nav-inside">
+      <a href="index.html" class="nav-title">
+        <img src="https://iili.io/CaKn95u.png" alt="Helix Network Logo" />
+        <span class="title">Helix Network</span>
+      </a>
+      <ul class="pages">
+        <li><a href="index.html"><i class="fa-solid fa-house fa-lg"></i>Home</a></li>
+        <li><a href="games.html"><i class="fa-solid fa-gamepad fa-lg"></i>Games</a></li>
+        <li><a href="browser.html"><i class="fa-solid fa-globe fa-lg"></i>Browser</a></li>
+        <li><a href="settings.html" class="active"><i class="fa-solid fa-cog fa-lg"></i>Settings</a></li>
+        <li><a href="credits.html"><i class="fa-solid fa-star fa-lg"></i>Credits</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="page">
+    <div class="settings-shell">
+      <div class="hero-card">
+        <div>
+          <div class="eyebrow">Helix Controls</div>
+          <h1>Fine-tune your browsing vibe</h1>
+          <p>Create a polished, personalized setup with style presets, behavior rules, and quick access tools.</p>
+        </div>
+        <div class="hero-actions">
+          <button id="panicButton">Go to Panic Page</button>
+          <button id="saveButton">Save & Apply</button>
+        </div>
+      </div>
+
+      <div class="pill-row">
+        <span class="status-pill"><i class="fa-solid fa-globe"></i> Global across pages</span>
+        <span class="status-pill"><i class="fa-solid fa-bolt"></i> Live preview enabled</span>
+        <span class="status-pill" id="statusMessage">Preview ready</span>
+      </div>
+
+      <div class="tab-bar" role="tablist">
+        <button class="tab-btn active" data-tab="style"><i class="fa-solid fa-palette"></i><span>Style</span></button>
+        <button class="tab-btn" data-tab="behavior"><i class="fa-solid fa-shield-halved"></i><span>Behavior</span></button>
+        <button class="tab-btn" data-tab="content"><i class="fa-solid fa-filter"></i><span>Content</span></button>
+        <button class="tab-btn" data-tab="links"><i class="fa-solid fa-link"></i><span>Links</span></button>
+      </div>
+
+      <div class="panel active" id="panel-style">
+        <div class="section-card">
+          <div class="section-head">
+            <div>
+              <h2>Browser Style</h2>
+              <p>Choose a ready-made style or fine-tune a custom look below.</p>
+            </div>
+          </div>
+
+          <div class="preset-grid">
+            <button type="button" class="preset-btn active" data-preset="default">
+              <span class="preset-icon"><i class="fa-solid fa-sparkles"></i></span>
+              <span class="preset-title">Default</span>
+              <span class="preset-desc">Classic dark cloak</span>
+            </button>
+            <button type="button" class="preset-btn" data-preset="wikipedia">
+              <span class="preset-icon"><i class="fa-brands fa-wikipedia-w"></i></span>
+              <span class="preset-title">Wikipedia</span>
+              <span class="preset-desc">Clean and informative</span>
+            </button>
+            <button type="button" class="preset-btn" data-preset="youtube">
+              <span class="preset-icon"><i class="fa-brands fa-youtube"></i></span>
+              <span class="preset-title">YouTube</span>
+              <span class="preset-desc">Bold and energetic</span>
+            </button>
+            <button type="button" class="preset-btn" data-preset="custom">
+              <span class="preset-icon"><i class="fa-solid fa-sliders"></i></span>
+              <span class="preset-title">Custom</span>
+              <span class="preset-desc">Make it your own</span>
+            </button>
+          </div>
+
+          <input id="themePreset" type="hidden" value="default" />
+
+          <div class="grid">
+            <div class="option">
+              <label for="cloakTitle">Cloak Title</label>
+              <input id="cloakTitle" type="text" value="Helix Network" />
+            </div>
+            <div class="option">
+              <label for="accentColor">Accent Color</label>
+              <input id="accentColor" type="color" value="#8b5cf6" />
+            </div>
+            <div class="option">
+              <label for="bgColor">Background Color</label>
+              <input id="bgColor" type="color" value="#07070f" />
+            </div>
+          </div>
+        </div>
+
+        <div class="preview-card">
+          <div class="preview-window" id="previewWindow">
+            <div class="preview-topbar">
+              <div class="preview-logo" id="previewLogo">H</div>
+              <div>
+                <div class="preview-title" id="previewTitle">Helix Network</div>
+                <div class="preview-sub">Live theme preview</div>
+              </div>
+            </div>
+            <div class="preview-browser" id="previewBox">
+              Preview updates instantly as you change your settings.
+            </div>
+          </div>
+          <div>
+            <h2>Preview Summary</h2>
+            <p>See the mood of your cloak in real time and keep the experience consistent across the whole site.</p>
+            <div class="preview-meta" style="margin-top: 12px;">
+              <span class="preview-chip" id="previewBehaviorChip">Locked to main page</span>
+              <span class="preview-chip" id="previewContentChip">Ad-safe off</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" id="panel-behavior">
+        <div class="section-card">
+          <div class="section-head">
+            <div>
+              <h2>Web Behavior</h2>
+              <p>Choose how the browser responds when someone opens a new page or tries to leave the main experience.</p>
+            </div>
+          </div>
+          <div class="grid">
+            <div class="option">
+              <label for="behaviorMode">Behavior</label>
+              <select id="behaviorMode">
+                <option value="locked">Locked to main page</option>
+                <option value="safe">Ad-safe page</option>
+                <option value="redirect">Allow redirects</option>
+              </select>
+            </div>
+            <div class="option">
+              <label for="panicUrl">Panic Button URL</label>
+              <input id="panicUrl" type="text" value="https://www.google.com" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" id="panel-content">
+        <div class="section-card">
+          <div class="section-head">
+            <div>
+              <h2>Ads & Content</h2>
+              <p>Tune the browsing experience to feel cleaner, calmer, and less distracting.</p>
+            </div>
+          </div>
+          <div class="row">
+            <label class="pill"><input id="adSafeMode" type="checkbox" /> Ad-safe mode</label>
+            <label class="pill"><input id="hideAds" type="checkbox" /> Hide ad-like elements</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" id="panel-links">
+        <div class="section-card">
+          <div class="section-head">
+            <div>
+              <h2>Quick Links</h2>
+              <p>Jump to popular destinations with a cleaner set of shortcuts.</p>
+            </div>
+          </div>
+          <div class="link-list">
+            <a href="https://www.youtube.com/" target="_blank" rel="noopener">YouTube</a>
+            <a href="https://discord.com/" target="_blank" rel="noopener">Discord</a>
+            <a href="https://www.wikipedia.org/" target="_blank" rel="noopener">Wikipedia</a>
+            <a href="https://example.com/terms" target="_blank" rel="noopener">Terms of Service</a>
+            <a href="https://example.com/privacy" target="_blank" rel="noopener">Privacy Policy</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const storageKey = 'helixBrowserSettings';
+    const canvas = document.getElementById('particles');
+    const ctx = canvas ? canvas.getContext('2d') : null;
+
+    function setPresetValues(preset) {
+      const hidden = document.getElementById('themePreset');
+      if (hidden) {
+        hidden.value = preset;
+      }
+
+      if (preset === 'custom') {
+        return;
+      }
+
+      const presetMap = {
+        default: { title: 'Helix Network', accent: '#8b5cf6', bg: '#07070f' },
+        wikipedia: { title: 'Wikipedia', accent: '#2f6fed', bg: '#0b1622' },
+        youtube: { title: 'YouTube', accent: '#ff2e2e', bg: '#0f0f16' }
+      };
+
+      const selection = presetMap[preset] || presetMap.default;
+      document.getElementById('cloakTitle').value = selection.title;
+      document.getElementById('accentColor').value = selection.accent;
+      document.getElementById('bgColor').value = selection.bg;
+    }
+
+    function syncPresetButtons() {
+      const activePreset = document.getElementById('themePreset')?.value || 'default';
+      document.querySelectorAll('.preset-btn').forEach((button) => {
+        button.classList.toggle('active', button.dataset.preset === activePreset);
+      });
+    }
+
+    function collectSettings() {
+      return {
+        themePreset: document.getElementById('themePreset').value,
+        cloakTitle: document.getElementById('cloakTitle').value,
+        accentColor: document.getElementById('accentColor').value,
+        bgColor: document.getElementById('bgColor').value,
+        behaviorMode: document.getElementById('behaviorMode').value,
+        panicUrl: document.getElementById('panicUrl').value,
+        adSafeMode: document.getElementById('adSafeMode').checked,
+        hideAds: document.getElementById('hideAds').checked
+      };
+    }
+
+    function loadSettings() {
+      try {
+        const settings = JSON.parse(localStorage.getItem(storageKey) || '{}');
+        const preset = settings.themePreset || 'default';
+        document.getElementById('themePreset').value = preset;
+        document.getElementById('cloakTitle').value = settings.cloakTitle || 'Helix Network';
+        document.getElementById('accentColor').value = settings.accentColor || '#8b5cf6';
+        document.getElementById('bgColor').value = settings.bgColor || '#07070f';
+        document.getElementById('behaviorMode').value = settings.behaviorMode || 'locked';
+        document.getElementById('panicUrl').value = settings.panicUrl || 'https://www.google.com';
+        document.getElementById('adSafeMode').checked = !!settings.adSafeMode;
+        document.getElementById('hideAds').checked = !!settings.hideAds;
+        if (preset !== 'custom') {
+          setPresetValues(preset);
+        }
+        syncPresetButtons();
+      } catch (error) {}
+    }
+
+    function applySettingsPreview() {
+      const settings = collectSettings();
+      localStorage.setItem(storageKey, JSON.stringify(settings));
+      document.documentElement.style.setProperty('--accent', settings.accentColor || '#8b5cf6');
+      document.documentElement.style.setProperty('--bg', settings.bgColor || '#07070f');
+      document.body.style.background = `linear-gradient(135deg, ${settings.bgColor || '#07070f'}, #0f172a)`;
+
+      const preview = document.getElementById('previewBox');
+      const previewTitle = document.getElementById('previewTitle');
+      const previewLogo = document.getElementById('previewLogo');
+      const previewBehaviorChip = document.getElementById('previewBehaviorChip');
+      const previewContentChip = document.getElementById('previewContentChip');
+      const previewWindow = document.getElementById('previewWindow');
+
+      if (preview) {
+        preview.textContent = `${settings.cloakTitle || 'Helix Network'} • ${settings.themePreset || 'default'} • ${settings.adSafeMode ? 'ad-safe on' : 'ad-safe off'}`;
+      }
+      if (previewTitle) {
+        previewTitle.textContent = settings.cloakTitle || 'Helix Network';
+      }
+      if (previewLogo) {
+        previewLogo.textContent = (settings.cloakTitle || 'Helix Network').charAt(0).toUpperCase();
+      }
+      if (previewBehaviorChip) {
+        const behaviorLabels = {
+          locked: 'Locked to main page',
+          safe: 'Ad-safe page',
+          redirect: 'Allow redirects'
+        };
+        previewBehaviorChip.textContent = behaviorLabels[settings.behaviorMode] || 'Locked to main page';
+      }
+      if (previewContentChip) {
+        previewContentChip.textContent = settings.adSafeMode ? 'Ad-safe on' : 'Ad-safe off';
+      }
+      if (previewWindow) {
+        previewWindow.style.borderColor = `${settings.accentColor || '#8b5cf6'}55`;
+        previewWindow.style.background = `linear-gradient(135deg, ${settings.accentColor || '#8b5cf6'}22, rgba(255,255,255,.06))`;
+      }
+
+      const status = document.getElementById('statusMessage');
+      if (status) {
+        status.textContent = 'Preview updated';
+      }
+
+      document.title = `${settings.cloakTitle || 'Helix Network'} • Settings`;
+    }
+
+    function showSaveTransition() {
+      const overlay = document.getElementById('saveTransition');
+      const title = document.getElementById('saveTransitionTitle');
+      const settings = collectSettings();
+      const displayTitle = settings.cloakTitle?.trim() || 'Helix Network';
+
+      if (overlay && title) {
+        document.title = displayTitle;
+        title.textContent = displayTitle;
+        overlay.classList.add('active');
+        setTimeout(() => {
+          window.location.href = 'settings.html';
+        }, 1100);
+      } else {
+        document.title = displayTitle;
+        window.location.href = 'browser.html';
+      }
+    }
+
+    function saveSettings() {
+      const settings = collectSettings();
+      localStorage.setItem(storageKey, JSON.stringify(settings));
+      const status = document.getElementById('statusMessage');
+      if (status) {
+        status.textContent = 'Settings saved and applied';
+      }
+      showSaveTransition();
+    }
+
+    function resizeCanvas() {
+      if (!canvas || !ctx) return;
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    function startParticles() {
+      if (!canvas || !ctx) return;
+      resizeCanvas();
+      const particles = [];
+      const particleCount = 90;
+      const connectionDistance = 140;
+
+      for (let i = 0; i < particleCount; i++) {
+        particles.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          vx: (Math.random() - 0.5) * 0.8,
+          vy: (Math.random() - 0.5) * 0.8,
+          radius: Math.random() * 1.8 + 0.8
+        });
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+          if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(255,255,255,0.7)';
+          ctx.fill();
+
+          for (let j = i + 1; j < particles.length; j++) {
+            const q = particles[j];
+            const dx = p.x - q.x;
+            const dy = p.y - q.y;
+            const distance = Math.sqrt(dx * dx + dy * dy);
+            if (distance < connectionDistance) {
+              ctx.beginPath();
+              const opacity = 1 - distance / connectionDistance;
+              ctx.strokeStyle = `rgba(255,255,255,${opacity * 0.3})`;
+              ctx.lineWidth = 0.7;
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(q.x, q.y);
+              ctx.stroke();
+            }
+          }
+        }
+        requestAnimationFrame(draw);
+      }
+
+      draw();
+    }
+
+    document.querySelectorAll('.tab-btn').forEach((button) => {
+      button.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach((btn) => btn.classList.remove('active'));
+        document.querySelectorAll('.panel').forEach((panel) => panel.classList.remove('active'));
+        button.classList.add('active');
+        const target = document.getElementById(`panel-${button.dataset.tab}`);
+        if (target) {
+          target.classList.add('active');
+        }
+      });
+    });
+
+    document.querySelectorAll('.preset-btn').forEach((button) => {
+      button.addEventListener('click', () => {
+        const preset = button.dataset.preset;
+        setPresetValues(preset);
+        syncPresetButtons();
+        applySettingsPreview();
+      });
+    });
+
+    ['cloakTitle', 'accentColor', 'bgColor', 'behaviorMode', 'panicUrl', 'adSafeMode', 'hideAds'].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.addEventListener('input', applySettingsPreview);
+        el.addEventListener('change', applySettingsPreview);
+      }
+    });
+
+    document.getElementById('saveButton').addEventListener('click', saveSettings);
+    document.getElementById('panicButton').addEventListener('click', () => {
+      const url = document.getElementById('panicUrl').value.trim();
+      const safeUrl = url.startsWith('http') ? url : 'https://' + url;
+      localStorage.setItem(storageKey, JSON.stringify({ ...JSON.parse(localStorage.getItem(storageKey) || '{}'), panicUrl: safeUrl }));
+      window.location.href = safeUrl;
+    });
+
+    window.addEventListener('resize', resizeCanvas);
+    window.addEventListener('DOMContentLoaded', () => {
+      loadSettings();
+      applySettingsPreview();
+      startParticles();
+    });
+  </script>
+</body>
+</html>
